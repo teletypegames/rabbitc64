@@ -125,25 +125,9 @@ g8_next:
     bne g8_row
     rts
 
-; ---- 8x8 letter bitmaps ----
-glyph_t:
-    !byte %11111111
-    !byte %11111111
-    !byte %00111100
-    !byte %00111100
-    !byte %00111100
-    !byte %00111100
-    !byte %00111100
-    !byte %00111100
-glyph_g:
-    !byte %00111100
-    !byte %01111110
-    !byte %11000011
-    !byte %11000000
-    !byte %11001111
-    !byte %11000011
-    !byte %01111110
-    !byte %00111100
+; ---- 8x8 letter bitmaps (assets_src/*.aseprite, exported by WarpEngine Paint) ----
+!source "gfx/glyph_t.asm"
+!source "gfx/glyph_g.asm"
 
 ; ---- intro variables ----
 introt:    !byte 0       ; frames left before auto-advancing

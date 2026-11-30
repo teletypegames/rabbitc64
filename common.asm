@@ -108,19 +108,16 @@ chs_patch:
     sta CHAR_MC2
     rts
 
-; the custom glyphs: 4 double-wide pixels per row as 2-bit
+; the custom glyphs (assets_src/gl_glyphs.aseprite, exported by
+; WarpEngine Paint): 4 double-wide pixels per row as 2-bit
 ; pairs (%00 background, %01 CHAR_MC1, %10 CHAR_MC2, %11 the
-; cell's color RAM bits 0-2)
-gl_edgel:                ; grass | white line \ road grey
-    !byte $03, $03, $0e, $0e, $3a, $3a, $ea, $ea
-gl_edger:                ; road grey / white line | grass
-    !byte $c0, $c0, $b0, $b0, $ac, $ac, $ab, $ab
-gl_road:                 ; solid road surface: all %10 pairs
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-gl_leaf:                 ; foliage ball: %01 pairs
-    !byte $14, $55, $55, $55, $55, $55, $14, $00
-gl_trunk:                ; trunk: %11 pairs, red via color RAM
-    !byte $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c
+; cell's color RAM bits 0-2), five chars side by side
+!source "gfx/gl_glyphs.asm"
+gl_edgel = gl_glyphs        ; grass | white line \ road grey
+gl_edger = gl_glyphs + 8    ; road grey / white line | grass
+gl_road  = gl_glyphs + 16   ; solid road surface: all %10 pairs
+gl_leaf  = gl_glyphs + 24   ; foliage ball: %01 pairs
+gl_trunk = gl_glyphs + 32   ; trunk: %11 pairs, red via color RAM
 
 ; ---- the road: grey surface between two painted edge lines,
 ; from the horizon apex down to the screen corners, then the

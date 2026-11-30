@@ -57,7 +57,10 @@ steers the closest one left and right, trying to run the scooter down.
 | `over.asm` | full-screen game over: big title, score, retry |
 | `common.asm` | shared routines: printing, road, input, RNG, rabbit positioning |
 | `tables.asm` | assembly-time perspective and speed tables |
-| `sprites.asm` | sprite art (scooter, 4+4 rabbit frames) |
+| `sprites.asm` | pulls in the sprite art (scooter, 4+4 rabbit frames) |
+| `assets_src/*.aseprite` | the graphics: the scooter (`spr_scooter`, multicolor sprite), the rabbits (`spr_small`, `spr_big`, 4 hires frames each), the road and tree chars (`gl_glyphs`, 5 multicolor chars) and the intro's letters (`glyph_*`); edit them in the WarpEngine Toolbox's Paint (or Aseprite/LibreSprite) |
+| `gfx/*.asm` | generated from `assets_src` by *WarpEngine: Export Sprite* / *Export All Sprites*; do not edit them by hand |
+| `.warpengine/paint.json` | the shared colors for Paint: `$d021` green (below the horizon), `$d022` light green, `$d023` grey, `$d025` white, `$d026` dark grey |
 
 ## Build & run
 

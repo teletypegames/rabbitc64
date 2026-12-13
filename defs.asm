@@ -13,10 +13,13 @@ CHAR_MC1 = $d022         ; text multicolor 1 (bit pair %01)
 CHAR_MC2 = $d023         ; text multicolor 2 (bit pair %10)
 SCREEN  = $0400          ; screen RAM (40x25 chars)
 COLRAM  = $d800          ; color RAM
+COLOFF  = $d4            ; (>COLRAM) - (>SCREEN)
+CLS_COLOR = BLACK        ; clear_screen (acmelib) fills the color RAM with it
 SPRPTR  = $07f8          ; sprite pointers (screen RAM + $3f8)
 CIA1_PA = $dc00          ; CIA1 port A: keyboard columns / joystick 2
 CIA1_PB = $dc01          ; CIA1 port B: keyboard matrix row read
 CIA1_TA = $dc04          ; CIA1 timer A low byte: free-running entropy
+RAND_STIR = CIA1_TA      ; rand8 (acmelib) stirs its LFSR with it
 
 ; ---- sprite registers ----
 SPRPOS   = $d000         ; sprite 0 x; +1 = y, +2 = sprite 1 x, ...

@@ -48,6 +48,7 @@ steers the closest one left and right, trying to run the scooter down.
 
 | File | Contents |
 |------|----------|
+| `lib/acmelib/` | [acmelib](https://git.teletypegames.org/libs/acmelib) 1.1.0, a git subtree (never edited here): the screen and text routines, the big letters, the RNG, the Teletype Games intro |
 | `main.asm` | BASIC stub, init, frame loop, state dispatch |
 | `defs.asm` | registers, constants, zero page, macros |
 | `intro.asm` | boot screen: giant TTG logo with the gold wash |
